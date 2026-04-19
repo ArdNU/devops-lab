@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevOps Lab</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0d1117;
+      color: #c9d1d9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    h1 { color: #58a6ff; font-size: 2rem; margin-bottom: 0.5rem; }
+    p { color: #8b949e; margin-bottom: 2rem; }
+    .status { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem; width: 100%; max-width: 500px; }
+    .status h2 { color: #3fb950; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; }
+    .item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #21262d; font-size: 0.9rem; }
+    .item:last-child { border-bottom: none; }
+    .badge { background: #238636; color: #3fb950; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; }
+    button {
+      margin-top: 1.5rem;
+      background: #238636;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    button:hover { background: #2ea043; }
+    #result { margin-top: 1rem; color: #58a6ff; font-size: 0.85rem; white-space: pre; }
+  </style>
+</head>
+<body>
+  <h1>🚀 DevOps Lab</h1>
+  <p>Mini infrastructure — Docker · Nginx · CI/CD</p>
+  <div class="status">
+    <h2>Services</h2>
+    <div class="item"><span>Web (Nginx)</span><span class="badge">ONLINE</span></div>
+    <div class="item"><span>API (FastAPI)</span><span id="api-status"><span class="badge">CHECKING...</span></span></div>
+    <div class="item"><span>Proxy</span><span class="badge">ONLINE</span></div>
+    <button onclick="pingAPI()">Ping API</button>
+    <div id="result"></div>
+  </div>
+  <script>
+    async function pingAPI() {
+      const el = document.getElementById('result');
+      el.textContent = 'Loading...';
+      try {
+        const r = await fetch('/api/health');
+        const data = await r.json();
+        el.textContent = JSON.stringify(data, null, 2);
+        document.getElementById('api-status').innerHTML = '<span class="badge">ONLINE</span>';
+      } catch(e) {
+        el.textContent = 'Error: ' + e.message;
+      }
+    }
+    pingAPI();
+  </script>
+</body>
+</html>
